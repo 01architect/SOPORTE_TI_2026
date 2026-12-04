@@ -1,0 +1,223 @@
+/* ============================================================
+   Comercial Andina S.A.C. — hoja de estilos
+   Taller de despliegue · Soporte de TI
+   ============================================================ */
+
+/* --- 1. Variables: los colores y medidas en un solo sitio ---
+   Si mañana cambia el color de la marca, se cambia aquí y
+   se actualiza en toda la página. Es lo primero que hace
+   cualquiera que trabaje en producción.                      */
+:root {
+  --azul:        #1b2a4a;
+  --azul-claro:  #2e5c8a;
+  --verde:       #1e8a8a;
+  --naranja:     #e08e2b;
+  --texto:       #2c3a4b;
+  --gris:        #6b7a8c;
+  --fondo:       #f6f8fa;
+  --blanco:      #ffffff;
+  --borde:       #e2e8ef;
+  --radio:       10px;
+  --ancho:       1100px;
+  --sombra:      0 2px 12px rgba(27, 42, 74, .08);
+}
+
+/* --- 2. Reinicio mínimo --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.65;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* --- 3. Contenedor: centra el contenido y le pone márgenes --- */
+.contenedor {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- 4. Cabecera --- */
+.cabecera {
+  background: var(--blanco);
+  border-bottom: 1px solid var(--borde);
+  position: sticky;      /* se queda arriba al bajar */
+  top: 0;
+  z-index: 10;
+}
+
+.cabecera__fila {
+  display: flex;                    /* logo a la izquierda, menú a la derecha */
+  justify-content: space-between;
+  align-items: center;
+  height: 68px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 19px;
+  color: var(--azul);
+  letter-spacing: -.3px;
+}
+.logo span {
+  color: var(--verde);
+  font-weight: 500;
+  margin-left: 6px;
+  font-size: 13px;
+}
+
+.menu a {
+  margin-left: 26px;
+  font-size: 15px;
+  color: var(--gris);
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+.menu a:hover { color: var(--azul); }
+.menu a.activo { color: var(--azul); border-bottom-color: var(--verde); }
+
+/* --- 5. Portada (el bloque grande de arriba) --- */
+.portada {
+  background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 100%);
+  color: var(--blanco);
+  padding: 86px 0 92px;
+}
+
+.portada__etiqueta {
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #8fc4c4;
+  margin-bottom: 18px;
+}
+
+.portada h1 {
+  font-size: 46px;
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+}
+
+.portada__texto {
+  font-size: 18px;
+  max-width: 540px;
+  color: #c7d6e6;
+  margin-bottom: 32px;
+}
+
+.boton {
+  display: inline-block;
+  background: var(--naranja);
+  color: var(--blanco);
+  padding: 13px 30px;
+  border-radius: var(--radio);
+  font-weight: 600;
+  font-size: 15px;
+  transition: transform .15s, box-shadow .15s;
+}
+.boton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(224, 142, 43, .35);
+}
+
+/* --- 6. Secciones y títulos --- */
+.seccion { padding: 64px 0; }
+
+.seccion h2 {
+  font-size: 28px;
+  color: var(--azul);
+  margin-bottom: 30px;
+  letter-spacing: -.5px;
+}
+
+/* --- 7. Tarjetas: grid que se adapta solo ---
+   auto-fit + minmax hace que quepan 3, 2 o 1 por fila
+   según el ancho de la pantalla, sin media queries.        */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 22px;
+}
+
+.tarjeta {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 30px 26px;
+  box-shadow: var(--sombra);
+  transition: transform .15s, box-shadow .15s;
+}
+.tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(27, 42, 74, .12);
+}
+
+.tarjeta__icono {
+  width: 42px; height: 42px;
+  border-radius: 8px;
+  background: var(--verde);
+  color: var(--blanco);
+  font-weight: 700;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.tarjeta h3 { font-size: 18px; color: var(--azul); margin-bottom: 8px; }
+.tarjeta p  { font-size: 15px; color: var(--gris); }
+
+/* --- 8. Cifras --- */
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 20px;
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+}
+
+.cifra { text-align: center; }
+.cifra strong {
+  display: block;
+  font-size: 34px;
+  color: var(--verde);
+  letter-spacing: -1px;
+}
+.cifra span { font-size: 14px; color: var(--gris); }
+
+/* --- 9. Contacto --- */
+.contacto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+.contacto p { font-size: 15px; color: var(--gris); }
+.contacto strong { color: var(--azul); }
+
+/* --- 10. Pie --- */
+.pie {
+  background: var(--azul);
+  color: #9fb2c6;
+  padding: 34px 0;
+  font-size: 14px;
+  margin-top: 40px;
+}
+.pie__nota { color: #6f8398; font-size: 13px; margin-top: 6px; }
+
+/* --- 11. Pantallas pequeñas ---
+   Una sola media query: en móvil, el título baja de tamaño
+   y el menú se separa del logo.                            */
+@media (max-width: 680px) {
+  .portada h1 { font-size: 32px; }
+  .portada    { padding: 56px 0 60px; }
+  .cabecera__fila { height: auto; padding: 14px 0; flex-direction: column; gap: 10px; }
+  .menu a { margin: 0 12px; }
+  .seccion { padding: 44px 0; }
+}
